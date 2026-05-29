@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FourthProj - Comprehensive JavaDoc Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .toc {
+            background-color: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc li {
+            margin: 8px 0;
+        }
+        
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .toc a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .class-section {
+            margin-bottom: 50px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .class-header {
+            background-color: #667eea;
+            color: white;
+            padding: 20px;
+        }
+        
+        .class-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .package-name {
+            font-size: 0.9em;
+            opacity: 0.9;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .class-content {
+            padding: 20px;
+        }
+        
+        .section-title {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 20px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .description {
+            background-color: #f0f4ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .code-block code {
+            color: #f8f8f2;
+        }
+        
+        .keyword {
+            color: #ff79c6;
+        }
+        
+        .string {
+            color: #f1fa8c;
+        }
+        
+        .comment {
+            color: #6272a4;
+        }
+        
+        .class-name {
+            color: #8be9fd;
+        }
+        
+        .method-name {
+            color: #50fa7b;
+        }
+        
+        .explanation {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .parameters {
+            margin: 15px 0;
+        }
+        
+        .parameter {
+            background-color: #f5f5f5;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .parameter-name {
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .return-info {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .return-info strong {
+            color: #2e7d32;
+        }
+        
+        .note {
+            background-color: #fff3cd;
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .note strong {
+            color: #ff6f00;
+        }
+        
+        .example-section {
+            background-color: #f0f4ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .example-section h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table th {
+            background-color: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        table td {
+            border-bottom: 1px solid #ddd;
+            padding: 12px;
+        }
+        
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .method-signature {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            border-top: 1px solid #ddd;
+            margin-top: 40px;
+        }
+        
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        
+        .scroll-to-top:hover {
+            background-color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 FourthProj - Complete JavaDoc Documentation</h1>
+            <p>Comprehensive documentation with detailed explanations for all classes, methods, and syntax patterns</p>
+        </header>
+        
+        <div class="toc">
+            <h2>📑 Table of Contents</h2>
+            <ul>
+                <li><a href="#project-overview">Project Overview</a></li>
+                <li><a href="#dbconsts">1. DbConsts Interface</a></li>
+                <li><a href="#register">2. Register Model Class</a></li>
+                <li><a href="#addregcls">3. AddRegCls Model Class</a></li>
+                <li><a href="#dbhelper">4. DbHelper Utility Class</a></li>
+                <li><a href="#mainclsa">5. MainClsa Main Class</a></li>
+                <li><a href="#testcls">6. TestCls Test Class</a></li>
+            </ul>
+        </div>
+        
+        <!-- PROJECT OVERVIEW -->
+        <section id="project-overview" class="class-section">
+            <div class="class-header">
+                <h2>📋 Project Overview</h2>
+            </div>
+            <div class="class-content">
+                <div class="description">
+                    <strong>FourthProj</strong> is a Java application that demonstrates advanced database operations, stream processing, and functional programming concepts. The project includes database connectivity, data models, and various query operations using Java Streams API.
+                </div>
+                
+                <div class="section-title">Project Structure</div>
+                <p>The project is organized into the following packages:</p>
+                <table>
+                    <tr>
+                        <th>Package</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><code>co.sa.cls</code></td>
+                        <td>Contains main and test classes</td>
+                    </tr>
+                    <tr>
+                        <td><code>co.sa.dbs</code></td>
+                        <td>Database helper and connection utilities</td>
+                    </tr>
+                    <tr>
+                        <td><code>co.sa.mods</code></td>
+                        <td>Model/Entity classes (Register, AddRegCls)</td>
+                    </tr>
+                    <tr>
+                        <td><code>xo.sa.inte</code></td>
+                        <td>Interfaces and constants</td>
+                    </tr>
+                </table>
+                
+                <div class="section-title">Key Technologies</div>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Java Streams API:</strong> For functional and declarative processing of data</li>
+                    <li><strong>SQL Database:</strong> MySQL integration for data persistence</li>
+                    <li><strong>Lambda Expressions:</strong> Functional programming with Java 8+ features</li>
+                    <li><strong>Collections Framework:</strong> Lists, Maps, and various collection operations</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- DBCONSTS INTERFACE -->
+        <section id="dbconsts" class="class-section">
+            <div class="class-header">
+                <h2>🔧 DbConsts Interface</h2>
+                <p class="package-name">Package: xo.sa.inte</p>
+            </div>
+            <div class="class-content">
+                <div class="description">
+                    <strong>Purpose:</strong> The <code>DbConsts</code> interface defines constants for database connection and SQL queries. It follows the marker interface pattern and serves as a central repository for all database configuration.
+                </div>
+                
+                <div class="section-title">Source Code</div>
+                <div class="code-block"><pre><span class="keyword">public interface</span> <span class="class-name">DbConsts</span> {
+    <span class="keyword">public</span> <span class="class-name">String</span> className=<span class="string">"com.mysql.cj.jdbc.Driver"</span>;
+    <span class="keyword">public</span> <span class="class-name">String</span> url=<span class="string">"jdbc:mysql://localhost:3306/deltajavamay"</span>;
+    <span class="keyword">public</span> <span class="class-name">String</span> user=<span class="string">"root"</span>;
+    <span class="keyword">public</span> <span class="class-name">String</span> pass=<span class="string">"admin"</span>;
+    <span class="keyword">public</span> <span class="class-name">String</span> firstQuery=<span class="string">"select * from register"</span>;
+    <span class="keyword">public</span> <span class="class-name">String</span> secQuery=<span class="string">"select * from viewaddreg"</span>;
+    <span class="keyword">public</span> <span class="class-name">String</span> thirdQuery=<span class="string">"call procreg"</span>;
+    <span class="keyword">public</span> <span class="class-name">String</span> fourthQuery=<span class="string">"select * from register where id<?"</span>;
+    <span class="keyword">public</span> <span class="class-name">String</span> fifthQuery=<span class="string">"select max(id) as a from register"</span>;
+}</pre></div>
+                
+                <div class="section-title">Field Descriptions</div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">className</div>
+                    <p>MySQL JDBC driver class name. This is the driver used to establish connections to MySQL databases.</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">url</div>
+                    <p>JDBC connection URL specifying the MySQL server location (localhost:3306) and database name (deltajavamay).</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">user</div>
+                    <p>Database username for authentication (typically "root" for development).</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">pass</div>
+                    <p>Database password for the specified user account.</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">firstQuery</div>
+                    <p>SQL query to fetch all records from the register table.</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">secQuery</div>
+                    <p>SQL query to fetch all records from the viewaddreg view (second query).</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">thirdQuery</div>
+                    <p>SQL stored procedure call for retrieving register data with custom logic.</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">fourthQuery</div>
+                    <p>Parameterized SQL query to fetch registers with ID less than a specified value (uses prepared statement).</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">fifthQuery</div>
+                    <p>SQL query to retrieve the maximum ID from the register table.</p>
+                </div>
+                
+                <div class="section-title">Usage Pattern</div>
+                <div class="explanation">
+                    This interface uses Java's interface constant pattern. Since all fields in an interface are implicitly <code>public static final</code>, they act as global constants. The <code>DbHelper</code> class implements this interface to access these constants directly.
+                </div>
+                
+                <div class="example-section">
+                    <h4>💡 Example Usage</h4>
+                    <div class="code-block"><pre><span class="keyword">public class</span> <span class="class-name">DbHelper</span> <span class="keyword">implements</span> <span class="class-name">DbConsts</span> {
+    <span class="keyword">static</span> {
+        <span class="keyword">try</span> {
+            <span class="class-name">Class</span>.forName(className);  <span class="comment">// Access constant directly</span>
+            conn = <span class="class-name">DriverManager</span>.getConnection(url, user, pass);
+        } <span class="keyword">catch</span> (<span class="class-name">SQLException</span> | <span class="class-name">ClassNotFoundException</span> e) {
+            e.printStackTrace();
+        }
+    }
+}</pre></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- REGISTER CLASS -->
+        <section id="register" class="class-section">
+            <div class="class-header">
+                <h2>👤 Register Model Class</h2>
+                <p class="package-name">Package: co.sa.mods</p>
+            </div>
+            <div class="class-content">
+                <div class="description">
+                    <strong>Purpose:</strong> The <code>Register</code> class is a data model (POJO - Plain Old Java Object) that represents a user registration record in the database. It encapsulates user information and provides getter/setter methods for accessing properties.
+                </div>
+                
+                <div class="section-title">Source Code</div>
+                <div class="code-block"><pre><span class="keyword">public class</span> <span class="class-name">Register</span> {
+    <span class="keyword">private</span> <span class="keyword">int</span> id;
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="class-name">String</span> email;
+    <span class="keyword">private</span> <span class="class-name">String</span> mobile;
+    
+    <span class="keyword">public</span> Register(<span class="keyword">int</span> id, <span class="class-name">String</span> name, <span class="class-name">String</span> email, <span class="class-name">String</span> mobile) {
+        <span class="keyword">this</span>.id = id;
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.email = email;
+        <span class="keyword">this</span>.mobile = mobile;
+    }
+}</pre></div>
+                
+                <div class="section-title">Properties</div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">id (int)</div>
+                    <p>Unique identifier for the register record (typically primary key from database)</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">name (String)</div>
+                    <p>User's full name or display name</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">email (String)</div>
+                    <p>User's email address for contact and communication</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">mobile (String)</div>
+                    <p>User's mobile phone number</p>
+                </div>
+                
+                <div class="section-title">Constructor</div>
+                
+                <div class="method-signature">
+                    public Register(int id, String name, String email, String mobile)
+                </div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Initializes a new Register object with all four properties.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Parameters:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">id</div>
+                        <p>The unique identifier for this registration record</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">name</div>
+                        <p>The user's full name</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">email</div>
+                        <p>The user's email address</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">mobile</div>
+                        <p>The user's mobile contact number</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Methods</div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">getId() / setId(int id)</div>
+                    <p>Getter and setter for the id property. Returns the integer ID or sets a new ID value.</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">getName() / setName(String name)</div>
+                    <p>Getter and setter for the name property. Returns the user's name or updates it.</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">getEmail() / setEmail(String email)</div>
+                    <p>Getter and setter for the email property. Returns the email address or updates it.</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">getMobile() / setMobile(String mobile)</div>
+                    <p>Getter and setter for the mobile property. Returns the phone number or updates it.</p>
+                </div>
+                
+                <div class="section-title">toString() Method</div>
+                <div class="code-block"><pre><span class="keyword">@Override</span>
+<span class="keyword">public</span> <span class="class-name">String</span> toString() {
+    <span class="keyword">return</span> <span class="string">"Register [id="</span> + id + <span class="string">", name="</span> + name + 
+           <span class="string">", email="</span> + email + <span class="string">", mobile="</span> + mobile + <span class="string">"]"</span>;
+}</pre></div>
+                
+                <div class="explanation">
+                    Provides a human-readable string representation of the Register object. Useful for debugging and logging. Example output: <code>Register [id=1, name=Alice Davis, email=alice@example.com, mobile=123456789]</code>
+                </div>
+                
+                <div class="example-section">
+                    <h4>💡 Example Usage</h4>
+                    <div class="code-block"><pre><span class="comment">// Create a new Register object</span>
+<span class="class-name">Register</span> user = <span class="keyword">new</span> <span class="class-name">Register</span>(1, <span class="string">"Alice Davis"</span>, <span class="string">"alice@email.com"</span>, <span class="string">"9876543210"</span>);
+
+<span class="comment">// Access properties using getters</span>
+<span class="class-name">System</span>.out.println(user.getName());      <span class="comment">// Output: Alice Davis</span>
+<span class="class-name">System</span>.out.println(user.getEmail());     <span class="comment">// Output: alice@email.com</span>
+
+<span class="comment">// Update properties using setters</span>
+user.setMobile(<span class="string">"9876543211"</span>);
+<span class="class-name">System</span>.out.println(user);                <span class="comment">// Output: Register [id=1, name=Alice Davis, ...]</span></pre></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ADDREGCLS CLASS -->
+        <section id="addregcls" class="class-section">
+            <div class="class-header">
+                <h2>🏠 AddRegCls Model Class</h2>
+                <p class="package-name">Package: co.sa.mods</p>
+            </div>
+            <div class="class-content">
+                <div class="description">
+                    <strong>Purpose:</strong> The <code>AddRegCls</code> class is an extended data model that includes additional address information. It represents records from the <code>viewaddreg</code> database view, which combines registration and address data.
+                </div>
+                
+                <div class="section-title">Source Code</div>
+                <div class="code-block"><pre><span class="keyword">public class</span> <span class="class-name">AddRegCls</span> {
+    <span class="keyword">private</span> <span class="class-name">String</span> name;
+    <span class="keyword">private</span> <span class="class-name">String</span> email;
+    <span class="keyword">private</span> <span class="class-name">String</span> mobile;
+    <span class="keyword">private</span> <span class="class-name">String</span> address;
+    
+    <span class="keyword">public</span> AddRegCls(<span class="class-name">String</span> name, <span class="class-name">String</span> email, 
+                     <span class="class-name">String</span> mobile, <span class="class-name">String</span> address) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.email = email;
+        <span class="keyword">this</span>.mobile = mobile;
+        <span class="keyword">this</span>.address = address;
+    }
+}</pre></div>
+                
+                <div class="section-title">Properties</div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">name (String)</div>
+                    <p>User's full name</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">email (String)</div>
+                    <p>User's email address</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">mobile (String)</div>
+                    <p>User's mobile phone number</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">address (String)</div>
+                    <p>User's physical address or residential information</p>
+                </div>
+                
+                <div class="section-title">Difference from Register Class</div>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Register</th>
+                        <th>AddRegCls</th>
+                    </tr>
+                    <tr>
+                        <td>Has ID</td>
+                        <td>✓ Yes</td>
+                        <td>✗ No</td>
+                    </tr>
+                    <tr>
+                        <td>Has Address</td>
+                        <td>✗ No</td>
+                        <td>✓ Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Database Source</td>
+                        <td>register table</td>
+                        <td>viewaddreg view</td>
+                    </tr>
+                </table>
+                
+                <div class="section-title">Constructor</div>
+                
+                <div class="method-signature">
+                    public AddRegCls(String name, String email, String mobile, String address)
+                </div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Initializes an AddRegCls object with name, email, mobile, and address information. Note: Unlike Register, this class does NOT include an ID field since it comes from a view that may not include primary keys.
+                </div>
+                
+                <div class="section-title">Methods</div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">getName() / setName(String name)</div>
+                    <p>Getter and setter for the name property</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">getEmail() / setEmail(String email)</div>
+                    <p>Getter and setter for the email property</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">getMobile() / setMobile(String mobile)</div>
+                    <p>Getter and setter for the mobile property</p>
+                </div>
+                
+                <div class="parameter">
+                    <div class="parameter-name">getAddress() / setAddress(String address)</div>
+                    <p>Getter and setter for the address property</p>
+                </div>
+                
+                <div class="section-title">toString() Method</div>
+                <div class="code-block"><pre><span class="keyword">@Override</span>
+<span class="keyword">public</span> <span class="class-name">String</span> toString() {
+    <span class="keyword">return</span> <span class="string">"AddRegCls [name="</span> + name + <span class="string">", email="</span> + email + 
+           <span class="string">", mobile="</span> + mobile + <span class="string">", address="</span> + address + <span class="string">"]"</span>;
+}</pre></div>
+                
+                <div class="example-section">
+                    <h4>💡 Example Usage</h4>
+                    <div class="code-block"><pre><span class="comment">// Create AddRegCls object with address information</span>
+<span class="class-name">AddRegCls</span> user = <span class="keyword">new</span> <span class="class-name">AddRegCls</span>(
+    <span class="string">"Bob Johnson"</span>, 
+    <span class="string">"bob@email.com"</span>, 
+    <span class="string">"1234567890"</span>,
+    <span class="string">"123 Main Street, New York, NY 10001"</span>
+);
+
+<span class="comment">// Print the full object</span>
+<span class="class-name">System</span>.out.println(user);
+
+<span class="comment">// Output: AddRegCls [name=Bob Johnson, email=bob@email.com, mobile=1234567890, address=123 Main Street, New York, NY 10001]</span></pre></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- DBHELPER CLASS -->
+        <section id="dbhelper" class="class-section">
+            <div class="class-header">
+                <h2>🗄️ DbHelper Database Utility Class</h2>
+                <p class="package-name">Package: co.sa.dbs</p>
+            </div>
+            <div class="class-content">
+                <div class="description">
+                    <strong>Purpose:</strong> The <code>DbHelper</code> class manages all database operations. It establishes MySQL connections, executes SQL queries, and retrieves data into Java objects. It implements the <code>DbConsts</code> interface to access database constants.
+                </div>
+                
+                <div class="section-title">Static Connection Initialization</div>
+                <div class="code-block"><pre><span class="keyword">public class</span> <span class="class-name">DbHelper</span> <span class="keyword">implements</span> <span class="class-name">DbConsts</span> {
+    <span class="keyword">static</span> <span class="class-name">Connection</span> conn = <span class="keyword">null</span>;
+    <span class="keyword">static</span> {
+        <span class="keyword">try</span> {
+            <span class="class-name">Class</span>.forName(className);
+            conn = <span class="class-name">DriverManager</span>.getConnection(url, user, pass);
+        } <span class="keyword">catch</span> (<span class="class-name">SQLException</span> | <span class="class-name">ClassNotFoundException</span> e) {
+            e.printStackTrace();
+        }
+    }
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Explanation:</strong> The static block initializes the database connection when the class is loaded (not when an instance is created). The <code>Class.forName()</code> loads the MySQL JDBC driver, and <code>DriverManager.getConnection()</code> establishes the connection using credentials from DbConsts.
+                </div>
+                
+                <div class="note">
+                    <strong>⚠️ Important:</strong> This connection initialization happens only once when the class is first loaded, making it a singleton pattern for the database connection.
+                </div>
+                
+                <div class="section-title">Method 1: retList()</div>
+                <div class="code-block"><pre><span class="keyword">public</span> <span class="class-name">List</span>&lt;<span class="class-name">Register</span>&gt; retList() {
+    <span class="class-name">List</span>&lt;<span class="class-name">Register</span>&gt; li = <span class="keyword">new</span> <span class="class-name">ArrayList</span>&lt;<span class="class-name">Register</span>&gt;();
+    <span class="keyword">try</span> {
+        <span class="class-name">Statement</span> st = conn.createStatement();
+        <span class="class-name">ResultSet</span> rs = st.executeQuery(firstQuery);
+        <span class="keyword">while</span> (rs.next()) {
+            li.add(<span class="keyword">new</span> <span class="class-name">Register</span>(rs.getInt(1), rs.getString(2), 
+                   rs.getString(3), rs.getString(4)));
+        }
+    } <span class="keyword">catch</span> (<span class="class-name">SQLException</span> e) {
+        e.printStackTrace();
+    }
+    <span class="keyword">return</span> li;
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Retrieves all records from the <code>register</code> table and returns them as a List of Register objects. Uses a basic Statement for the query.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">Statement</div>
+                        <p>Used for static SQL queries without parameters. Less secure than PreparedStatement but simpler for basic queries.</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">ResultSet</div>
+                        <p>Contains the query results. rs.next() moves to the next row, and rs.getInt(1), rs.getString(2) retrieve column values by position.</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">ArrayList Collection</div>
+                        <p>Dynamically sized list that stores all Register objects fetched from the database.</p>
+                    </div>
+                </div>
+                
+                <div class="return-info">
+                    <strong>Returns:</strong> List&lt;Register&gt; - A list containing all register records from the database.
+                </div>
+                
+                <div class="section-title">Method 2: retJQuery()</div>
+                <div class="code-block"><pre><span class="keyword">public</span> <span class="class-name">List</span>&lt;<span class="class-name">AddRegCls</span>&gt; retJQuery() {
+    <span class="class-name">List</span>&lt;<span class="class-name">AddRegCls</span>&gt; li = <span class="keyword">new</span> <span class="class-name">ArrayList</span>&lt;&gt;();
+    <span class="keyword">try</span> {
+        <span class="class-name">Statement</span> st = conn.createStatement();
+        <span class="class-name">ResultSet</span> rs = st.executeQuery(secQuery);
+        <span class="class-name">ResultSetMetaData</span> rsd = rs.getMetaData();
+        <span class="keyword">while</span> (rs.next()) {
+            li.add(<span class="keyword">new</span> <span class="class-name">AddRegCls</span>(rs.getString(1), rs.getString(2), 
+                   rs.getString(3), rs.getString(4)));
+        }
+    } <span class="keyword">catch</span> (<span class="class-name">SQLException</span> e) {
+        e.printStackTrace();
+    }
+    <span class="keyword">return</span> li;
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Retrieves records from the <code>viewaddreg</code> view (a database view combining register and address tables) and returns them as AddRegCls objects.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Special Feature:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">ResultSetMetaData</div>
+                        <p>Provides metadata about the ResultSet (column names, types, count). Though retrieved here, it's not used in this method. Could be used to dynamically handle any number of columns.</p>
+                    </div>
+                </div>
+                
+                <div class="return-info">
+                    <strong>Returns:</strong> List&lt;AddRegCls&gt; - A list of address registration records from the database view.
+                </div>
+                
+                <div class="section-title">Method 3: retSpReg() - Stored Procedure</div>
+                <div class="code-block"><pre><span class="keyword">public</span> <span class="class-name">List</span>&lt;<span class="class-name">Register</span>&gt; retSpReg(){
+    <span class="class-name">List</span>&lt;<span class="class-name">Register</span>&gt; li = <span class="keyword">new</span> <span class="class-name">ArrayList</span>&lt;&gt;();
+    <span class="keyword">try</span> {
+        <span class="class-name">CallableStatement</span> cs = conn.prepareCall(thirdQuery);
+        <span class="class-name">ResultSet</span> rs = cs.executeQuery();
+        <span class="keyword">while</span> (rs.next()) {
+            li.add(<span class="keyword">new</span> <span class="class-name">Register</span>(rs.getInt(1), rs.getString(2), 
+                   rs.getString(3), rs.getString(4)));
+        }
+    } <span class="keyword">catch</span> (<span class="class-name">SQLException</span> e) {
+        e.printStackTrace();
+    }
+    <span class="keyword">return</span> li;
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Calls a stored procedure named "procreg" from the database and returns its results as a List of Register objects.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">CallableStatement</div>
+                        <p>Used to call stored procedures (preparedCall). Supports both input and output parameters, allowing database-side logic execution.</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">thirdQuery</div>
+                        <p>Defined as "call procreg" - invokes a stored procedure that encapsulates database logic.</p>
+                    </div>
+                </div>
+                
+                <div class="return-info">
+                    <strong>Returns:</strong> List&lt;Register&gt; - Results from the stored procedure execution.
+                </div>
+                
+                <div class="section-title">Method 4: retLista() - Parameterized Query</div>
+                <div class="code-block"><pre><span class="keyword">public</span> <span class="class-name">List</span>&lt;<span class="class-name">Register</span>&gt; retLista() {
+    <span class="class-name">List</span>&lt;<span class="class-name">Register</span>&gt; li = <span class="keyword">new</span> <span class="class-name">ArrayList</span>&lt;<span class="class-name">Register</span>&gt;();
+    <span class="keyword">try</span> {
+        <span class="class-name">PreparedStatement</span> ps = conn.prepareStatement(fourthQuery);
+        ps.setInt(1, 5);  <span class="comment">// Set parameter: id < 5</span>
+        <span class="class-name">ResultSet</span> rs = ps.executeQuery();
+        <span class="keyword">while</span>(rs.next()) {
+            li.add(<span class="keyword">new</span> <span class="class-name">Register</span>(rs.getInt(1), rs.getString(2), 
+                   rs.getString(3), rs.getString(4)));
+        }
+    } <span class="keyword">catch</span> (<span class="class-name">SQLException</span> e) {
+        e.printStackTrace();
+    }
+    <span class="keyword">return</span> li;
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Executes a parameterized query to retrieve registers with ID less than 5. Prevents SQL injection and improves performance through prepared statements.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">PreparedStatement</div>
+                        <p>Pre-compiles SQL with placeholders (?). More secure than Statement and better for multiple executions with different parameters.</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">ps.setInt(1, 5)</div>
+                        <p>Sets the first parameter (?) to value 5. The "1" refers to the first placeholder position.</p>
+                    </div>
+                </div>
+                
+                <div class="return-info">
+                    <strong>Returns:</strong> List&lt;Register&gt; - Registers with ID values less than 5.
+                </div>
+                
+                <div class="section-title">Method 5: retMax() - Aggregate Function</div>
+                <div class="code-block"><pre><span class="keyword">public</span> <span class="keyword">int</span> retMax() {
+    <span class="keyword">int</span> a = 0;
+    <span class="keyword">try</span> {
+        <span class="class-name">Statement</span> st = conn.createStatement();
+        <span class="class-name">ResultSet</span> rs = st.executeQuery(fifthQuery);
+        <span class="class-name">ResultSetMetaData</span> rsd = rs.getMetaData();
+        <span class="keyword">while</span> (rs.next()) {
+            a = rs.getInt(1);  <span class="comment">// Get max(id) value</span>
+        }
+    } <span class="keyword">catch</span> (<span class="class-name">SQLException</span> e) {
+        e.printStackTrace();
+    }
+    <span class="keyword">return</span> a;
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Executes a SQL aggregate query to find and return the maximum ID value from the register table.
+                </div>
+                
+                <div class="return-info">
+                    <strong>Returns:</strong> int - The highest ID value in the register table, or 0 if no records exist.
+                </div>
+            </div>
+        </section>
+        
+        <!-- MAINCLSA CLASS -->
+        <section id="mainclsa" class="class-section">
+            <div class="class-header">
+                <h2>🎯 MainClsa Main Application Class</h2>
+                <p class="package-name">Package: co.sa.cls</p>
+            </div>
+            <div class="class-content">
+                <div class="description">
+                    <strong>Purpose:</strong> The <code>MainClsa</code> class is the primary application class containing various database query methods and stream processing examples. It demonstrates different ways to iterate, filter, and transform data using Java Streams, Lambdas, and Collections.
+                </div>
+                
+                <div class="section-title">Class-Level Variables</div>
+                <div class="code-block"><pre><span class="keyword">static</span> <span class="class-name">DbHelper</span> db = <span class="keyword">new</span> <span class="class-name">DbHelper</span>();
+<span class="keyword">static</span> <span class="class-name">List</span>&lt;<span class="class-name">Register</span>&gt; li = db.retList();
+<span class="keyword">static</span> <span class="class-name">Stream</span>&lt;<span class="class-name">Register</span>&gt; stra = li.stream();
+<span class="class-name">List</span>&lt;<span class="class-name">AddRegCls</span>&gt; lia = db.retJQuery();
+<span class="class-name">Stream</span>&lt;<span class="class-name">AddRegCls</span>&gt; strb = lia.stream();</pre></div>
+                
+                <div class="explanation">
+                    <strong>Explanation:</strong> Static variables are initialized once when the class loads. The DbHelper instance fetches data, which is converted to Streams for functional processing.
+                </div>
+                
+                <div class="note">
+                    <strong>⚠️ Note:</strong> Streams can only be consumed once. After terminal operations like forEach(), the stream is closed and cannot be reused.
+                </div>
+                
+                <div class="section-title">Query Methods Overview</div>
+                <table>
+                    <tr>
+                        <th>Method</th>
+                        <th>SQL Equivalent</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>firstQuery()</td>
+                        <td>SELECT UPPER(name), UPPER(email)</td>
+                        <td>Convert names and emails to uppercase</td>
+                    </tr>
+                    <tr>
+                        <td>secQuery()</td>
+                        <td>SELECT MAX(id)</td>
+                        <td>Find maximum ID value</td>
+                    </tr>
+                    <tr>
+                        <td>thirdQuery()</td>
+                        <td>SELECT MIN(id)</td>
+                        <td>Find minimum ID value</td>
+                    </tr>
+                    <tr>
+                        <td>fourthQuery()</td>
+                        <td>SELECT AVG(id)</td>
+                        <td>Calculate average ID</td>
+                    </tr>
+                    <tr>
+                        <td>fifthQuery()</td>
+                        <td>SELECT * FROM viewaddreg LIMIT 0,2</td>
+                        <td>Retrieve first 2 address records</td>
+                    </tr>
+                    <tr>
+                        <td>sixthQuery()</td>
+                        <td>SELECT * FROM viewaddreg</td>
+                        <td>Retrieve all address records</td>
+                    </tr>
+                    <tr>
+                        <td>seventhQuery()</td>
+                        <td>SELECT * FROM viewaddreg WHERE name LIKE 'g%'</td>
+                        <td>Filter records by name starting with 'g'</td>
+                    </tr>
+                    <tr>
+                        <td>eighthQuery()</td>
+                        <td>SELECT address FROM viewaddreg WHERE name LIKE 'g%'</td>
+                        <td>Get addresses for names starting with 'g'</td>
+                    </tr>
+                </table>
+                
+                <div class="section-title">Method Detail: firstQuery()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> firstQuery(<span class="class-name">Stream</span>&lt;<span class="class-name">Register</span>&gt; stra) {
+    <span class="class-name">Function</span>&lt;<span class="class-name">Register</span>, <span class="class-name">String</span>&gt; funUp = (a) -&gt; 
+        a.getName().toUpperCase() + <span class="string">" "</span> + a.getEmail().toUpperCase();
+    stra.map(funUp).forEach(<span class="class-name">System</span>.out::println);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Transforms Register objects to uppercase names and emails. SQL Equivalent: <code>SELECT UPPER(name), UPPER(email) FROM register</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Stream Operations:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">Function&lt;Register, String&gt;</div>
+                        <p>Functional interface that takes a Register and returns a String. Defined as a lambda that converts name and email to uppercase.</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">.map(funUp)</div>
+                        <p>Transforms each Register element using the function, producing a Stream&lt;String&gt;</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">.forEach(System.out::println)</div>
+                        <p>Terminal operation that prints each result. Uses method reference syntax.</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: secQuery()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> secQuery(<span class="class-name">Stream</span>&lt;<span class="class-name">Register</span>&gt; stra) {
+    <span class="class-name">Register</span> r = stra.max((a, b) -&gt; a.getId() - b.getId()).get();
+    <span class="class-name">System</span>.out.println(r.getId());
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Finds the register with the maximum ID value. SQL Equivalent: <code>SELECT MAX(id) FROM register</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Stream Operations:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">.max(Comparator)</div>
+                        <p>Returns an Optional containing the element with maximum value according to the comparator</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">.get()</div>
+                        <p>Extracts the Register object from Optional (dangerous if empty - can throw NoSuchElementException)</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: thirdQuery()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> thirdQuery(<span class="class-name">Stream</span>&lt;<span class="class-name">Register</span>&gt; stra) {
+    <span class="keyword">var</span> aa = stra.min((a, b) -&gt; a.getId() - b.getId()).get().getId();
+    <span class="class-name">System</span>.out.println(aa);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Finds the register with the minimum ID value. SQL Equivalent: <code>SELECT MIN(id) FROM register</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Feature:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">var keyword</div>
+                        <p>Local variable type inference (Java 10+). The compiler determines that 'aa' is an int based on the chained operations.</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: fourthQuery()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> fourthQuery(<span class="class-name">Stream</span>&lt;<span class="class-name">Register</span>&gt; stra) {
+    <span class="keyword">var</span> pp = stra.map((a) -&gt; a.getId()).collect(<span class="class-name">Collectors</span>.averagingInt(a -&gt; a));
+    <span class="class-name">System</span>.out.println(pp);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Calculates the average of all ID values. SQL Equivalent: <code>SELECT AVG(id) FROM register</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Stream Operations:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">.map(a -> a.getId())</div>
+                        <p>Extracts Integer IDs from Register objects</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">Collectors.averagingInt()</div>
+                        <p>Terminal operation that computes the average of integer values</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: sixthQuery()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> sixthQuery(<span class="class-name">List</span>&lt;<span class="class-name">AddRegCls</span>&gt; lia) {
+    lia.stream().limit(2).forEach(<span class="class-name">System</span>.out::println);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Retrieves and displays the first 2 address records. SQL Equivalent: <code>SELECT * FROM viewaddreg LIMIT 0,2</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Stream Operations:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">.limit(2)</div>
+                        <p>Intermediate operation that truncates the stream to at most 2 elements</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: seventhQuery()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> seventhQuery(<span class="class-name">List</span>&lt;<span class="class-name">AddRegCls</span>&gt; lia) {
+    <span class="class-name">Predicate</span>&lt;<span class="class-name">AddRegCls</span>&gt; preda = a -&gt; a.getName().startsWith(<span class="string">"g"</span>);
+    lia.stream().filter(preda).forEach(<span class="class-name">System</span>.out::println);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Filters and displays all address records where the name starts with 'g' (case-sensitive). SQL Equivalent: <code>SELECT * FROM viewaddreg WHERE name LIKE 'g%'</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Stream Operations:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">Predicate&lt;AddRegCls&gt;</div>
+                        <p>Functional interface that returns boolean. Here it checks if name starts with "g"</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">.filter(preda)</div>
+                        <p>Intermediate operation that keeps only elements matching the predicate</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: eighthQuery()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> eighthQuery(<span class="class-name">Stream</span>&lt;<span class="class-name">AddRegCls</span>&gt; strb) {
+    <span class="class-name">Predicate</span>&lt;<span class="class-name">AddRegCls</span>&gt; preda = a -&gt; a.getName().startsWith(<span class="string">"g"</span>);
+    <span class="class-name">Function</span>&lt;<span class="class-name">AddRegCls</span>, <span class="class-name">String</span>&gt; funUp = (a) -&gt; a.getAddress();
+    strb.filter(preda).map(funUp).forEach(<span class="class-name">System</span>.out::println);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Filters names starting with 'g' and extracts only their addresses. SQL Equivalent: <code>SELECT address FROM viewaddreg WHERE name LIKE 'g%'</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Chaining Operations:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">filter() → map() → forEach()</div>
+                        <p>Three sequential operations: first filter by predicate, then map to addresses, finally print each address</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: queryNine()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> queryNine(<span class="class-name">Stream</span>&lt;<span class="class-name">Register</span>&gt; stra) {
+    stra.map(n -&gt; n.getName()).collect(<span class="class-name">Collectors</span>.toList()).forEach(<span class="class-name">System</span>.out::println);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Extracts all names and displays them. Demonstrates stream collection and conversion to List.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Stream Operations:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">.collect(Collectors.toList())</div>
+                        <p>Terminal operation that gathers all Stream elements into an ArrayList</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: tenthQuery()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> tenthQuery(<span class="class-name">Stream</span>&lt;<span class="class-name">Register</span>&gt; stra) {
+    <span class="class-name">Function</span>&lt;<span class="class-name">Register</span>, <span class="class-name">String</span>&gt; fund = a -&gt; a.getName() + <span class="string">" "</span> + a.getEmail();
+    <span class="class-name">List</span>&lt;<span class="class-name">String</span>&gt; lib = stra.map(fund).collect(<span class="class-name">Collectors</span>.toList());
+    <span class="class-name">ListIterator</span>&lt;<span class="class-name">String</span>&gt; liIter = lib.listIterator();
+    <span class="keyword">while</span> (liIter.hasNext()) {
+        <span class="class-name">System</span>.out.println(liIter.next());
+    }
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Concatenates name and email, collects to List, then iterates using ListIterator. SQL Equivalent: <code>SELECT CONCAT(name, ' ', email) FROM register</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">ListIterator</div>
+                        <p>Bidirectional iterator allowing forward and backward traversal of lists. More powerful than Iterator.</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: queryEleven()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> queryEleven(<span class="class-name">Stream</span>&lt;<span class="class-name">Register</span>&gt; stra) {
+    <span class="keyword">var</span> pp = stra.collect(<span class="class-name">Collectors</span>.summingInt(n -&gt; n.getId()));
+    <span class="class-name">System</span>.out.println(pp);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Sums all ID values from the stream. SQL Equivalent: <code>SELECT SUM(id) FROM register</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Stream Operations:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">Collectors.summingInt()</div>
+                        <p>Terminal operation that sums all integer values extracted by the lambda function</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: queryTwelve()</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> queryTwelve(<span class="class-name">List</span>&lt;<span class="class-name">Register</span>&gt; li) {
+    <span class="keyword">var</span> opta = li.stream().count();
+    <span class="keyword">var</span> optb = li.stream().map(n -&gt; n.getId()).collect(<span class="class-name">Collectors</span>.summingDouble(n -&gt; n));
+    <span class="class-name">System</span>.out.println(optb / opta);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Calculates average ID by dividing sum by count. SQL Equivalent: <code>SELECT AVG(id) FROM register</code>
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">.count()</div>
+                        <p>Terminal operation returning the number of elements in the stream</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">summingDouble()</div>
+                        <p>Sums values as double precision for accurate average calculation</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: methA() - Parallel Streams</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> methA() {
+    stra.parallel().forEach(a -&gt; {
+        <span class="class-name">System</span>.out.println(a.toString());
+    });
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Demonstrates parallel stream processing. Orders are non-deterministic but processing is potentially faster for large datasets.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">.parallel()</div>
+                        <p>Converts stream to parallel version, potentially processing elements on multiple threads</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: methB() - Parallel Processing Various Types</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> methB() {
+    <span class="class-name">List</span>&lt;<span class="class-name">Integer</span>&gt; liOne = <span class="class-name">List</span>.of(1, 21, 32, 43, 54, 65, 76, 8, 98, 9);
+    liOne.parallelStream().forEach(<span class="class-name">System</span>.out::println);
+    <span class="class-name">System</span>.out.println(<span class="string">"*"</span>.repeat(40));
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Demonstrates parallel stream creation using <code>parallelStream()</code> method directly on collections for Integer, Double, Character, and String types.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">List.of()</div>
+                        <p>Immutable List created with values (Java 9+). Cleaner than Arrays.asList()</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">.repeat(40)</div>
+                        <p>String method (Java 11+) that repeats the string 40 times</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: methC() - Sorting with Comparator</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> methC() {
+    <span class="class-name">Comparator</span>&lt;<span class="class-name">Register</span>&gt; compa = (a, b) -&gt; b.getId() - a.getId();
+    li.stream().sorted(compa).map(n -&gt; n.getName()).forEach(<span class="class-name">System</span>.out::println);
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Sorts registers by ID in descending order and prints only the names.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">Comparator&lt;Register&gt;</div>
+                        <p>Functional interface defining comparison logic. Negative result means a < b, positive means a > b</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">.sorted(compa)</div>
+                        <p>Intermediate operation that orders stream elements using the comparator (descending here)</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: methD() - Map Processing</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> methD() {
+    <span class="class-name">Map</span>&lt;<span class="class-name">Integer</span>, <span class="class-name">String</span>&gt; map = db.retList().stream()
+        .collect(<span class="class-name">Collectors</span>.toMap(<span class="class-name">Register</span>::getId, <span class="class-name">Register</span>::getName));
+    <span class="class-name">Iterator</span>&lt;<span class="class-name">Integer</span>&gt; itr = map.keySet().iterator();
+    itr.forEachRemaining((a) -&gt; {
+        <span class="class-name">System</span>.out.println(a + <span class="string">"\t"</span> + map.get(a));
+    });
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Converts Stream of Registers to a Map with ID as key and name as value, then iterates using Iterator.
+                </div>
+                
+                <div class="parameters">
+                    <strong>Key Concepts:</strong>
+                    <div class="parameter">
+                        <div class="parameter-name">Collectors.toMap(keyFunc, valueFunc)</div>
+                        <p>Terminal operation creating a HashMap from stream elements. First function extracts keys, second extracts values.</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">Register::getId</div>
+                        <p>Method reference syntax (shorthand for a -> a.getId())</p>
+                    </div>
+                    <div class="parameter">
+                        <div class="parameter-name">forEachRemaining()</div>
+                        <p>Iterator method that applies action to all remaining elements</p>
+                    </div>
+                </div>
+                
+                <div class="section-title">Method Detail: methE() - HashMap Iteration Techniques</div>
+                <div class="code-block"><pre><span class="keyword">private static void</span> methE() {
+    <span class="class-name">Integer</span>[] arr1 = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+    <span class="class-name">String</span>[] arr2 = { <span class="string">"George Harris"</span>, <span class="string">"Fiona Wilson"</span>, ... };
+    <span class="class-name">HashMap</span>&lt;<span class="class-name">Integer</span>, <span class="class-name">String</span>&gt; mapa = <span class="keyword">new</span> <span class="class-name">HashMap</span>&lt;<span class="class-name">Integer</span>, <span class="class-name">String</span>&gt;();
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; arr2.length; i++) {
+        mapa.put(arr1[i], arr2[i]);
+    }
+}</pre></div>
+                
+                <div class="explanation">
+                    <strong>Purpose:</strong> Demonstrates 10 different methods to iterate over and display HashMap contents. This is a comprehensive example of HashMap iteration techniques.
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 1: entrySet().toArray()</div>
+                <div class="code-block"><pre><span class="comment">// Method 1</span>
+<span class="class-name">Object</span>[] arra = mapa.entrySet().toArray();
+<span class="class-name">Stream</span>.of(arra).forEach(<span class="class-name">System</span>.out::println);</pre></div>
+                
+                <div class="explanation">
+                    Converts entrySet to Object array, then uses Stream.of() to iterate and print each Entry.
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 2: keySet() with Lambda</div>
+                <div class="code-block"><pre><span class="comment">// Method 2</span>
+<span class="class-name">Object</span>[] arrb = mapa.keySet().toArray();
+<span class="class-name">Stream</span>.of(arrb).forEach(a -&gt; {
+    <span class="class-name">System</span>.out.println(a + <span class="string">"\t"</span> + mapa.get(a));
+});</pre></div>
+                
+                <div class="explanation">
+                    Gets keys as array, iterates over keys, and prints each key-value pair using map.get().
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 3: entrySet Iterator</div>
+                <div class="code-block"><pre><span class="comment">// Method 3</span>
+<span class="class-name">Iterator</span> itrab = mapa.entrySet().iterator();
+itrab.forEachRemaining(<span class="class-name">System</span>.out::println);</pre></div>
+                
+                <div class="explanation">
+                    Uses entrySet().iterator() for traditional iteration pattern with forEachRemaining consumer.
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 4: List.of(entrySet())</div>
+                <div class="code-block"><pre><span class="comment">// Method 4</span>
+<span class="class-name">List</span>.of(mapa.entrySet()).stream().forEach(<span class="class-name">System</span>.out::println);</pre></div>
+                
+                <div class="explanation">
+                    Wraps entrySet in List.of() (creates single-element list containing the set), then streams and prints.
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 5: keySet().stream().forEachOrdered()</div>
+                <div class="code-block"><pre><span class="comment">// Method 5</span>
+<span class="keyword">var</span> ls = mapa.keySet();
+ls.stream().forEachOrdered(<span class="class-name">System</span>.out::println);</pre></div>
+                
+                <div class="explanation">
+                    Uses forEachOrdered() to guarantee iteration order (important for parallel streams).
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 6: entrySet Iterator forEachRemaining</div>
+                <div class="code-block"><pre><span class="comment">// Method 6</span>
+mapa.entrySet().iterator().forEachRemaining(<span class="class-name">System</span>.out::println);</pre></div>
+                
+                <div class="explanation">
+                    Combines entrySet(), iterator(), and forEachRemaining() in one chain.
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 7: keySet() Stream Lambda</div>
+                <div class="code-block"><pre><span class="comment">// Method 7</span>
+mapa.keySet().stream().forEach(a -&gt; {
+    <span class="class-name">System</span>.out.println(a + <span class="string">" "</span> + mapa.get(a));
+});</pre></div>
+                
+                <div class="explanation">
+                    Streams keys and uses lambda to print key-value pairs by retrieving values with get().
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 8: Arrays.asList with Stream</div>
+                <div class="code-block"><pre><span class="comment">// Method 8</span>
+<span class="class-name">List</span>&lt;<span class="class-name">Object</span>&gt; lsp = <span class="class-name">Arrays</span>.asList(mapa.entrySet().toArray());
+lsp.stream().forEach(a -&gt; {
+    <span class="class-name">System</span>.out.println(a + <span class="string">" "</span> + mapa.get(a));
+});</pre></div>
+                
+                <div class="explanation">
+                    Converts entrySet array to List using Arrays.asList(), then streams and prints (note: get() may fail on Entry objects).
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 9: forEach BiConsumer</div>
+                <div class="code-block"><pre><span class="comment">// Method 9</span>
+mapa.forEach((a, b) -&gt; {
+    <span class="class-name">System</span>.out.println(a + <span class="string">" "</span> + b);
+});</pre></div>
+                
+                <div class="explanation">
+                    Most elegant method using Map.forEach() with BiConsumer lambda (a=key, b=value).
+                </div>
+                
+                <div class="section-title">HashMap Iteration Method 10: entrySet Stream Collector</div>
+                <div class="code-block"><pre><span class="comment">// Method 10</span>
+mapa.entrySet().stream().collect(<span class="class-name">Collectors</span>.toList()).forEach(<span class="class-name">System</span>.out::println);</pre></div>
+                
+                <div class="explanation">
+                    Collects entrySet stream into List, then iterates and prints each entry.
+                </div>
+            </div>
+        </section>
+        
+        <!-- TESTCLS CLASS -->
+        <section id="testcls" class="class-section">
+            <div class="class-header">
+                <h2>🧪 TestCls Test Class</h2>
+                <p class="package-name">Package: co.sa.cls</p>
+            </div>
+            <div class="class-content">
+                <div class="description">
+                    <strong>Purpose:</strong> The <code>TestCls</code> class demonstrates Java class loading behavior and constructor/static block execution order. It's used for understanding initialization sequences.
+                </div>
+                
+                <div class="section-title">Source Code</div>
+                <div class="code-block"><pre><span class="keyword">public class</span> <span class="class-name">TestCls</span> {
+    <span class="keyword">static</span> {
+        <span class="class-name">System</span>.out.println(<span class="string">"Static block called"</span>);
+    }
+    
+    <span class="keyword">public</span> TestCls() {
+        <span class="class-name">System</span>.out.println(<span class="string">"Calling Constructor"</span>);
+    }
+}</pre></div>
+                
+                <div class="section-title">Static Block</div>
+                <div class="explanation">
+                    A static initialization block that executes exactly once when the class is first loaded by the JVM, before any instance is created.
+                </div>
+                
+                <div class="section-title">Constructor</div>
+                <div class="explanation">
+                    The public constructor that is called each time a new instance of TestCls is created.
+                </div>
+                
+                <div class="section-title">Execution Sequence</div>
+                <table>
+                    <tr>
+                        <th>Event</th>
+                        <th>Output</th>
+                        <th>When</th>
+                    </tr>
+                    <tr>
+                        <td>Class Loading</td>
+                        <td>"Static block called"</td>
+                        <td>When TestCls is first referenced</td>
+                    </tr>
+                    <tr>
+                        <td>First Instance Creation</td>
+                        <td>"Calling Constructor"</td>
+                        <td>When new TestCls() is called</td>
+                    </tr>
+                    <tr>
+                        <td>Second Instance</td>
+                        <td>"Calling Constructor"</td>
+                        <td>When new TestCls() is called again (static block not called)</td>
+                    </tr>
+                </table>
+                
+                <div class="example-section">
+                    <h4>💡 Example Usage</h4>
+                    <div class="code-block"><pre><span class="comment">// When this code runs:</span>
+<span class="class-name">TestCls</span> obj1 = <span class="keyword">new</span> <span class="class-name">TestCls</span>();
+<span class="class-name">TestCls</span> obj2 = <span class="keyword">new</span> <span class="class-name">TestCls</span>();
+
+<span class="comment">// Output:</span>
+<span class="comment">// Static block called      (executed once on class load)</span>
+<span class="comment">// Calling Constructor      (executed for obj1)</span>
+<span class="comment">// Calling Constructor      (executed for obj2)</span></pre></div>
+                </div>
+                
+                <div class="note">
+                    <strong>⚠️ Important:</strong> The static block runs only once, regardless of how many instances are created. This is useful for one-time initialization tasks like loading resources or setting up configurations.
+                </div>
+            </div>
+        </section>
+        
+        <!-- ADVANCED CONCEPTS -->
+        <section class="class-section">
+            <div class="class-header">
+                <h2>🎓 Advanced Java Concepts Used</h2>
+            </div>
+            <div class="class-content">
+                <div class="section-title">1. Streams API</div>
+                <div class="explanation">
+                    Java Streams provide a functional approach to processing collections. Key characteristics:
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Lazy Evaluation:</strong> Intermediate operations don't execute until a terminal operation is called</li>
+                        <li><strong>Immutable:</strong> Streams don't modify underlying collections</li>
+                        <li><strong>Composable:</strong> Operations can be chained together</li>
+                        <li><strong>One-time Use:</strong> A stream can only be consumed once</li>
+                    </ul>
+                </div>
+                
+                <div class="section-title">2. Lambda Expressions</div>
+                <div class="explanation">
+                    Shorthand syntax for implementing functional interfaces. Example:
+                    <div class="code-block"><pre><span class="comment">// Traditional way</span>
+<span class="class-name">Comparator</span>&lt;<span class="keyword">int</span>&gt; comp = <span class="keyword">new</span> <span class="class-name">Comparator</span>&lt;<span class="keyword">int</span>&gt;() {
+    @Override
+    <span class="keyword">public</span> <span class="keyword">int</span> compare(<span class="keyword">int</span> a, <span class="keyword">int</span> b) {
+        <span class="keyword">return</span> a - b;
+    }
+};
+
+<span class="comment">// Lambda way (cleaner)</span>
+<span class="class-name">Comparator</span>&lt;<span class="keyword">int</span>&gt; comp = (a, b) -&gt; a - b;</pre></div>
+                </div>
+                
+                <div class="section-title">3. Functional Interfaces</div>
+                <div class="explanation">
+                    Interfaces with a single abstract method. Common ones:
+                    <table>
+                        <tr>
+                            <th>Interface</th>
+                            <th>Method</th>
+                            <th>Purpose</th>
+                        </tr>
+                        <tr>
+                            <td>Function&lt;T, R&gt;</td>
+                            <td>R apply(T t)</td>
+                            <td>Transform input to output</td>
+                        </tr>
+                        <tr>
+                            <td>Predicate&lt;T&gt;</td>
+                            <td>boolean test(T t)</td>
+                            <td>Test a condition</td>
+                        </tr>
+                        <tr>
+                            <td>Consumer&lt;T&gt;</td>
+                            <td>void accept(T t)</td>
+                            <td>Perform action on input</td>
+                        </tr>
+                        <tr>
+                            <td>BiConsumer&lt;T, U&gt;</td>
+                            <td>void accept(T t, U u)</td>
+                            <td>Perform action on two inputs</td>
+                        </tr>
+                        <tr>
+                            <td>Supplier&lt;T&gt;</td>
+                            <td>T get()</td>
+                            <td>Supply a value</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="section-title">4. Method References</div>
+                <div class="explanation">
+                    Shorthand syntax for calling existing methods:
+                    <div class="code-block"><pre><span class="comment">// Using lambda</span>
+stream.forEach(x -&gt; <span class="class-name">System</span>.out.println(x));
+
+<span class="comment">// Using method reference</span>
+stream.forEach(<span class="class-name">System</span>.out::println);
+
+<span class="comment">// Constructor reference</span>
+stream.map(<span class="class-name">Register</span>::new);</pre></div>
+                </div>
+                
+                <div class="section-title">5. Optional Type</div>
+                <div class="explanation">
+                    Represents an optional value that may or may not be present. Safer than null:
+                    <div class="code-block"><pre><span class="class-name">Optional</span>&lt;<span class="class-name">Register</span>&gt; opt = stream.max(comparator);
+<span class="keyword">if</span> (opt.isPresent()) {
+    <span class="class-name">Register</span> r = opt.get();
+}
+<span class="comment">// Or more safely:</span>
+opt.ifPresent(r -&gt; <span class="class-name">System</span>.out.println(r));</pre></div>
+                </div>
+                
+                <div class="section-title">6. Collectors</div>
+                <div class="explanation">
+                    Terminal operations that collect stream elements into collections or aggregated results:
+                    <table>
+                        <tr>
+                            <th>Collector</th>
+                            <th>Result Type</th>
+                            <th>Example</th>
+                        </tr>
+                        <tr>
+                            <td>toList()</td>
+                            <td>List&lt;T&gt;</td>
+                            <td>stream.collect(Collectors.toList())</td>
+                        </tr>
+                        <tr>
+                            <td>toMap(key, value)</td>
+                            <td>Map&lt;K, V&gt;</td>
+                            <td>stream.collect(Collectors.toMap(Function, Function))</td>
+                        </tr>
+                        <tr>
+                            <td>summingInt()</td>
+                            <td>int</td>
+                            <td>stream.collect(Collectors.summingInt(a -> a.getId()))</td>
+                        </tr>
+                        <tr>
+                            <td>averagingInt()</td>
+                            <td>double</td>
+                            <td>stream.collect(Collectors.averagingInt(...))</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="section-title">7. JDBC Database Access</div>
+                <div class="explanation">
+                    Different statement types for various scenarios:
+                    <table>
+                        <tr>
+                            <th>Type</th>
+                            <th>Use Case</th>
+                            <th>Security</th>
+                        </tr>
+                        <tr>
+                            <td>Statement</td>
+                            <td>Simple, static queries</td>
+                            <td>Vulnerable to SQL injection</td>
+                        </tr>
+                        <tr>
+                            <td>PreparedStatement</td>
+                            <td>Queries with parameters</td>
+                            <td>Protected from SQL injection</td>
+                        </tr>
+                        <tr>
+                            <td>CallableStatement</td>
+                            <td>Stored procedures</td>
+                            <td>Depends on procedure</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <div class="footer">
+            <p>📚 FourthProj JavaDoc Documentation - Generated on 2026-05-29</p>
+            <p>For questions or clarifications, refer to each class section for detailed method documentation and examples.</p>
+        </div>
+    </div>
+</body>
+</html>
